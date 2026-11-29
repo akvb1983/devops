@@ -1,13 +1,13 @@
 from flask import Flask
 import socket
-import os
 
 app = Flask(__name__)
 
+VERSION = "5"
+
 @app.route("/")
 def home():
-    return f"""
-Version: 3
-Host: {socket.gethostname()}
-Build: {os.getenv('BUILD_NUMBER', 'Unknown')}
-"""
+    return f"Employee Portal Version {VERSION} - {socket.gethostname()}"
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
