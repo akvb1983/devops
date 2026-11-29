@@ -6,4 +6,4 @@ mkdir -p $APP_DIR
 
 echo "Deployment completed: $(date)" \
 >> $APP_DIR/deploy.log
-########
+############
