@@ -19,8 +19,8 @@ pipeline {
             steps {
                 sh '''
                 ssh -o StrictHostKeyChecking=no root@devops-controller "
-                cd /root/devops-project &&
-                ansible-playbook -e release_version=${BUILD_NUMBER} -i /root/devops-lab/hosts.ini playbooks/deploy.yml
+                cd /root/devops-lab &&
+                ansible-playbook -e release_version=${BUILD_NUMBER} -i /root/devops-lab/inventory/hosts.ini playbooks/deploy.yml
                 "
                 '''
             }
