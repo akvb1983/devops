@@ -107,7 +107,7 @@
         ansible.builtin.shell: |
           pkill -9 -f app.py || true
         failed_when: false
-        changed_when: flase
+        changed_when: false
 
       - name: Start previous release
         ansible.builtin.shell: |
