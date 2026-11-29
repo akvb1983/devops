@@ -1,0 +1,13 @@
+---
+- name: Install common packages
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Install packages
+      ansible.builtin.apt:
+        name:
+          - curl
+          - wget
+          - tree
+        state: present
+        update_cache: true
